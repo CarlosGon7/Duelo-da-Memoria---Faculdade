@@ -1,0 +1,37 @@
+/* --- IMPORTAÇÃO DE FONTES --- */
+@font-face {
+    font-family: 'Pixellari';
+    src: url('../font/pixellari/Pixellari.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Gram';
+    src: url('../font/Gram/fonnts.com-Gram.otf') format('opentype');
+}
+
+/* --- VARIÁVEIS GLOBAIS (A paleta de cores do jogo) --- */
+:root {
+    /* Tipografia */
+    --fonte-principal: 'Pixellari', sans-serif;
+    --fonte-secundaria: 'Gram', serif;
+
+    /* Cores Principais (Tons de Azul/Roxo) */
+    --cor-fundo: #08081C;          /* Azul quase preto */
+    --cor-fundo-card: #060616;     /* Variação para cards */
+    --cor-azul-destaque: #5B6EE1;  /* Azul vibrante */
+    --cor-azul-claro: #5FCDE4;     /* Azul bebê/ciano */
+    --cor-azul-branco: #CBDBFC;    /* Azul muito claro (quase branco) */
+    --cor-azul-escuro: #222034;    /* Sombra/Bordas */
+    --cor-roxo: #76428A;
+
+    /* Cores de Status (Vida, Energia, Botões) */
+    --cor-vida: #DB1F26;           /* Vermelho */
+    --cor-vida-sombra: #7D0000;
+    --cor-energia: #40B549;        /* Verde */
+    --cor-energia-sombra: #006C37;
+    --cor-alerta: #FFA214;         /* Laranja */
+    
+    /* Cores Básicas */
+    --cor-branco: #FFFFFF;
+    --cor-preto: #000000;
+}

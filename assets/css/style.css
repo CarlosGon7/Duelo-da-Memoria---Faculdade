@@ -1,0 +1,79 @@
+@import url(./reset.css);
+@import url(./global.css);
+@import url(./components/buttons.css);
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--fonte-principal);
+    background: url(../img/bg/formulario-fundo2x.webp) center/cover no-repeat;
+    overflow: hidden;
+}
+
+.aside {
+    position: fixed;
+    height: 100%;
+    width: 360px; /* Mobile first */
+    background-color: var(--cor-fundo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+}
+
+.formulario {
+    width: 100%;
+    max-width: 350px;
+    padding: 2rem;
+    color: var(--cor-branco);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo_pixel { 
+    width: 64px; 
+    margin-bottom: 10px; 
+    image-rendering: pixelated; 
+}
+
+.title_form { 
+    color: var(--cor-azul-claro); 
+    font-size: 2rem; 
+    margin-bottom: 0.5rem; 
+}
+
+.title_form span { 
+    color: var(--cor-roxo); 
+}
+
+.info_form { 
+    font-family: var(--fonte-secundaria); 
+    font-size: 1.2rem; 
+    margin-bottom: 1rem; 
+}
+
+label { font-size: 1rem; margin-bottom: 5px; }
+
+input[type="text"], input[type="password"] {
+    background-color: var(--cor-branco);
+    color: var(--cor-fundo);
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 1rem;
+}
+
+.info_termo { 
+    font-size: 0.8rem; 
+    margin-bottom: 1rem; 
+    opacity: 0.8;
+}
+
+@media (min-width: 1280px) {
+    .aside { width: 420px; }
+    .title_form { font-size: 2.7rem; }
+}

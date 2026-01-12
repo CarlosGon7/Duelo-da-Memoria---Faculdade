@@ -1,0 +1,180 @@
+@import url(../reset.css);
+@import url(../global.css);
+@import url(./buttons.css);
+
+body {
+    display: flex;
+    height: 100vh;
+
+    background: var(--cor-fundo);
+    color: var(--cor-branco);
+}
+
+/* --- LATERAIS --- */
+.aside-right, .aside-left {
+    width: 20%;
+    height: 100vh;
+}
+.aside-right img, .aside-left img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+/* --- CENTRAL --- */
+.area {
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-top: 20px;
+    /* Gradiente Dourado/Laranja */
+    background: linear-gradient(180deg, #ffd60d 0%, #ff4507 49%, #ff7300 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; 
+}
+
+/* --- BARRAS DE VIDA --- */
+.descricao-vida {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+.vida_mago, .vida_dragao {
+    width: 200px;
+    height: 25px;
+    border: 2px solid var(--cor-preto);
+    background: #222;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.vida_interna, .vida_internaD {
+    height: 100%;
+    color: transparent;
+    transition: width 0.5s ease-in-out;
+}
+
+.vida_interna { /* Mago (Verde) */
+    background-color: var(--cor-energia);
+    box-shadow: inset 0 -5px 0 var(--cor-energia-sombra);
+}
+
+.vida_internaD { /* Dragão (Vermelho) */
+    background-color: var(--cor-vida);
+    box-shadow: inset 0 -5px 0 var(--cor-vida-sombra);
+}
+
+.resultado-game {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+/* --- TABULEIRO --- */
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+}
+
+.carta {
+    width: 80px; height: 110px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.carta-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.carta-inner.virada { transform: rotateY(180deg); }
+
+.carta-frente, .carta-verso {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+}
+
+.carta-frente img, .carta-verso img {
+    width: 100%; height: 100%;
+    image-rendering: pixelated;
+}
+
+.carta-frente { transform: rotateY(180deg); }
+
+/* --- GAME OVER / AVISOS --- */
+.resul-game {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    background: rgba(0,0,0,0.8);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--cor-branco);
+}
+
+.novo-jogo {
+    padding: 10px 20px;
+    background: var(--cor-alerta);
+    box-shadow: 0 4px 0 #c64524;
+    margin-top: 20px;
+}
+.novo-jogo:hover { transform: translateY(2px); box-shadow: 0 2px 0 #c64524; }
+
+.aviso {
+    position: absolute;
+    bottom: 20px;
+    background: #A71508;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    animation: tremer 0.2s infinite;
+}
+
+/* Animações e Efeitos */
+@keyframes tremer {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    /* ... (resto da animação igual) ... */
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.tremendo { animation: tremer 0.5s; }
+.dano-visual { filter: sepia(100%) hue-rotate(-50deg) saturate(600%) contrast(0.8); 
+}
+
+@media (max-width: 768px) {
+    .tabuleiro {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no celular */
+        gap: 10px;
+    }
+    .carta {
+        width: 60px; /* Cartas um pouco menores */
+        height: 90px;
+    }
+}

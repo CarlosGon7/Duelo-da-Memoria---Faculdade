@@ -1,0 +1,78 @@
+@import url(../reset.css);
+@import url(../global.css);
+@import url(./buttons.css);
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--fonte-principal);
+    background: url(../../img/bg/menu-fundo2x.webp) center/cover no-repeat;
+    color: var(--cor-branco);
+}
+
+.container-historico {
+    background-color: rgba(8, 8, 28, 0.95);
+    border: 2px solid var(--cor-azul-branco);
+    border-radius: 15px;
+    padding: 2rem;
+    width: 90%; max-width: 800px; max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1 {
+    color: var(--cor-azul-claro);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px var(--cor-azul-escuro);
+    text-align: center;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    border: 1px solid var(--cor-azul-escuro);
+    border-radius: 8px;
+    padding-right: 5px;
+}
+
+.tabela-historico { width: 100%; border-collapse: collapse; font-size: 1.2rem; }
+
+.tabela-historico th {
+    background-color: var(--cor-azul-destaque);
+    color: var(--cor-branco);
+    padding: 15px;
+    position: sticky; top: 0;
+    font-family: var(--fonte-secundaria);
+}
+
+.tabela-historico td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a40;
+}
+
+.tabela-historico tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.05); }
+.tabela-historico tr:hover { background-color: rgba(91, 110, 225, 0.2); }
+
+.vitoria { color: var(--cor-energia); font-weight: bold; }
+.derrota { color: var(--cor-vida); font-weight: bold; }
+
+/* Scrollbar */
+.table-wrapper::-webkit-scrollbar { width: 10px; }
+.table-wrapper::-webkit-scrollbar-track { background: var(--cor-fundo); }
+.table-wrapper::-webkit-scrollbar-thumb { background: var(--cor-azul-destaque); border-radius: 5px; }
+
+/* Box de Regras (Instruções) */
+.regra-box {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--cor-azul-destaque);
+}

@@ -1,0 +1,56 @@
+[
+    {
+        "usuario_id": 1,
+        "data": "2025-11-26 15:13:06",
+        "resultado": "derrota",
+        "acertos": 0,
+        "erros": 10,
+        "mago_hp": 0,
+        "drag_hp": 10
+    },
+    {
+        "usuario_id": 1,
+        "data": "2025-11-26 15:44:27",
+        "resultado": "derrota",
+        "acertos": 0,
+        "erros": 10,
+        "mago_hp": 0,
+        "drag_hp": 10
+    },
+    {
+        "usuario_id": 1,
+        "data": "2025-11-26 16:04:07",
+        "resultado": "derrota",
+        "acertos": 2,
+        "erros": 10,
+        "mago_hp": 0,
+        "drag_hp": 8
+    },
+    {
+        "usuario_id": 1,
+        "data": "2025-11-26 16:27:37",
+        "resultado": "derrota",
+        "acertos": 0,
+        "erros": 10,
+        "mago_hp": 0,
+        "drag_hp": 10
+    },
+    {
+        "usuario_id": 1,
+        "data": "2025-11-26 16:42:12",
+        "resultado": "derrota",
+        "acertos": 0,
+        "erros": 10,
+        "mago_hp": 0,
+        "drag_hp": 10
+    },
+    {
+        "usuario_id": 2,
+        "data": "2026-01-03 20:53:23",
+        "resultado": "derrota",
+        "acertos": 1,
+        "erros": 10,
+        "mago_hp": 0,
+        "drag_hp": 9
+    }
+]

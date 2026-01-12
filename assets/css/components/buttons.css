@@ -1,0 +1,98 @@
+/* Estilo Base para todos os botões */
+.btn_form, .btn-menu, .novo-jogo, .btn-voltar {
+    display: inline-block;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid var(--cor-preto);
+    font-family: var(--fonte-principal);
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    color: var(--cor-preto);
+}
+
+/* Botões Padrão (Azul Claro) - Usado no Login e Voltar */
+.btn_form, .btn-voltar {
+    width: 200px; /* Largura padrão */
+    padding: 12px 20px;
+    background-color: var(--cor-azul-claro);
+    box-shadow: inset 0 2px var(--cor-azul-branco),
+                inset 0 -2px var(--cor-azul-escuro),
+                inset 0 -4px var(--cor-azul-destaque),
+                0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn_form:hover, .btn-voltar:hover {
+    background-color: var(--cor-azul-destaque);
+    color: var(--cor-branco);
+    transform: translateY(-2px);
+}
+
+.btn_form:active {
+    transform: translateY(2px);
+}
+
+/* Container de botões (para alinhar lado a lado) */
+.buttons_rows {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+/* Botão de Som Flutuante */
+.btn-som-fixo {
+    position: fixed; /* Fixa na tela mesmo rolando */
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000; /* Fica acima de tudo */
+    
+    padding: 10px 15px;
+    background-color: var(--cor-fundo-card);
+    color: var(--cor-branco);
+    border: 2px solid var(--cor-azul-branco);
+    border-radius: 50px; /* Redondinho */
+    font-family: var(--fonte-principal);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: all 0.3s;
+}
+
+.btn-som-fixo:hover {
+    transform: scale(1.1);
+    border-color: var(--cor-azul-claro);
+}
+
+.btn-som-fixo.som-ligado {
+    background-color: var(--cor-energia); /* Fica verde quando ligado */
+    color: white;
+    border-color: white;
+}
+
+/* --- BOTÃO DE SAIR --- */
+.area-sair {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.btn-sair {
+    /* Sobrescreve a cor azul padrão do .btn_form */
+    background-color: var(--cor-vida);
+    color: var(--cor-branco);
+    border-color: var(--cor-preto);
+    box-shadow: inset 0 2px rgba(255,255,255,0.3),
+                inset 0 -2px rgba(0,0,0,0.3),
+                inset 0 -4px var(--cor-vida-sombra),
+                0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-sair:hover {
+    background-color: #ff4d4d; /* Um vermelho um pouco mais claro no hover */
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-sair:active {
+    transform: translateY(2px);
+}

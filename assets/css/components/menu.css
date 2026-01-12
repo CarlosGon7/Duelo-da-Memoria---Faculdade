@@ -1,0 +1,93 @@
+@import url(buttons.css);
+@import url(../reset.css);
+@import url(../global.css);
+
+body {
+    height: 100vh;
+    color: var(--cor-branco);
+    display: flex;
+    overflow: hidden;
+    background: var(--cor-fundo);
+}
+
+/* --- MENU LATERAL --- */
+.menu-navegacao {
+    width: 350px;
+    background: var(--cor-fundo);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    border-right: 2px solid var(--cor-azul-destaque);
+    z-index: 10;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+}
+
+/* Box do Perfil */
+.box-perfil {
+    width: 100%;
+    background-color: var(--cor-fundo-card);
+    border: 2px solid var(--cor-azul-branco);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.foto-perfil {
+    width: 80px;
+    height: 80px;
+    background: url(../../img/Pixelart/foto-perfil.png) center/cover;
+    margin: 0 auto 10px auto;
+    border-radius: 50%;
+    border: 2px solid var(--cor-branco);
+}
+
+.nome { 
+    font-size: 1.5rem; 
+    margin-bottom: 10px; 
+    color: var(--cor-branco);
+}
+
+/* Barras de Status */
+.vida {
+    background: var(--cor-vida);
+    width: 100%; height: 20px;
+    margin-bottom: 5px;
+    box-shadow: inset 0 -4px 0 var(--cor-vida-sombra);
+}
+.energia {
+    background: var(--cor-energia);
+    width: 80%; height: 20px;
+    margin: 0 auto;
+    box-shadow: inset 0 -4px 0 var(--cor-energia-sombra);
+}
+
+/* Links / Botões do Menu */
+.nav-links ul {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+.btn-menu {
+    display: block;
+    width: 100%;
+    padding: 15px;
+    background: var(--cor-azul-claro);
+    box-shadow: inset 0 -4px 0 var(--cor-azul-destaque);
+    font-size: 1.2rem;
+}
+
+.btn-menu:hover {
+    background: var(--cor-azul-destaque);
+    color: var(--cor-branco);
+    transform: scale(1.05);
+}
+
+/* Conteúdo Principal (Direita) */
+.main-content {
+    flex-grow: 1;
+    background: url(../../img/bg/menu-fundo2x.webp) center/cover no-repeat;
+}

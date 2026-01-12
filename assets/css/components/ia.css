@@ -1,0 +1,507 @@
+/* --- IMPORTAÇÃO DE FONTES --- */
+@font-face {
+    font-family: 'Pixellari';
+    src: url('../font/pixellari/Pixellari.ttf') format('truetype');
+}
+
+@font-face {
+    font-family: 'Gram';
+    src: url('../font/Gram/fonnts.com-Gram.otf') format('opentype');
+}
+
+/* --- VARIÁVEIS GLOBAIS (A paleta de cores do jogo) --- */
+:root {
+    /* Tipografia */
+    --fonte-principal: 'Pixellari', sans-serif;
+    --fonte-secundaria: 'Gram', serif;
+
+    /* Cores Principais (Tons de Azul/Roxo) */
+    --cor-fundo: #08081C;          /* Azul quase preto */
+    --cor-fundo-card: #060616;     /* Variação para cards */
+    --cor-azul-destaque: #5B6EE1;  /* Azul vibrante */
+    --cor-azul-claro: #5FCDE4;     /* Azul bebê/ciano */
+    --cor-azul-branco: #CBDBFC;    /* Azul muito claro (quase branco) */
+    --cor-azul-escuro: #222034;    /* Sombra/Bordas */
+    --cor-roxo: #76428A;
+
+    /* Cores de Status (Vida, Energia, Botões) */
+    --cor-vida: #DB1F26;           /* Vermelho */
+    --cor-vida-sombra: #7D0000;
+    --cor-energia: #40B549;        /* Verde */
+    --cor-energia-sombra: #006C37;
+    --cor-alerta: #FFA214;         /* Laranja */
+    
+    /* Cores Básicas */
+    --cor-branco: #FFFFFF;
+    --cor-preto: #000000;
+}
+
+/* ZERA ESTILOS PADRÕES DO NAVEGADOR */
+
+* {
+    box-sizing: border-box; /* Garante que bordas não aumentem o tamanho dos elementos */
+    margin: 0;
+    padding: 0;
+    font-family: var(--fonte-principal); /* Usa a fonte definida no global.css */
+}
+
+ul, ol {
+    list-style: none; /* Remove bolinhas de listas */
+}
+
+button {
+    background: none;
+    border: none;
+    cursor: pointer;
+}
+
+a {
+    text-decoration: none; /* Remove sublinhado de links */
+    color: inherit; /* Herda a cor do elemento pai */
+}
+
+/* Remove bordas feias de inputs ao clicar */
+input:valid,
+input:focus {
+    border: none;
+    outline: none;
+}
+
+@import url(./reset.css);
+@import url(./global.css);
+@import url(./components/buttons.css);
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--fonte-principal);
+    background: url(../img/bg/formulario-fundo2x.webp) center/cover no-repeat;
+    overflow: hidden;
+}
+
+.aside {
+    position: fixed;
+    height: 100%;
+    width: 360px; /* Mobile first */
+    background-color: var(--cor-fundo);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.5);
+}
+
+.formulario {
+    width: 100%;
+    max-width: 350px;
+    padding: 2rem;
+    color: var(--cor-branco);
+    display: flex;
+    flex-direction: column;
+}
+
+.logo_pixel { 
+    width: 64px; 
+    margin-bottom: 10px; 
+    image-rendering: pixelated; 
+}
+
+.title_form { 
+    color: var(--cor-azul-claro); 
+    font-size: 2rem; 
+    margin-bottom: 0.5rem; 
+}
+
+.title_form span { 
+    color: var(--cor-roxo); 
+}
+
+.info_form { 
+    font-family: var(--fonte-secundaria); 
+    font-size: 1.2rem; 
+    margin-bottom: 1rem; 
+}
+
+label { font-size: 1rem; margin-bottom: 5px; }
+
+input[type="text"], input[type="password"] {
+    background-color: var(--cor-branco);
+    color: var(--cor-fundo);
+    width: 100%;
+    font-size: 1.2rem;
+    padding: 10px;
+    border-radius: 5px;
+    border: none;
+    margin-bottom: 1rem;
+}
+
+.info_termo { 
+    font-size: 0.8rem; 
+    margin-bottom: 1rem; 
+    opacity: 0.8;
+}
+
+@media (min-width: 1280px) {
+    .aside { width: 420px; }
+    .title_form { font-size: 2.7rem; }
+}
+
+@import url(../reset.css);
+@import url(../global.css);
+@import url(./buttons.css);
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: var(--fonte-principal);
+    background: url(../../img/bg/menu-fundo2x.webp) center/cover no-repeat;
+    color: var(--cor-branco);
+}
+
+.container-historico {
+    background-color: rgba(8, 8, 28, 0.95);
+    border: 2px solid var(--cor-azul-branco);
+    border-radius: 15px;
+    padding: 2rem;
+    width: 90%; max-width: 800px; max-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+h1 {
+    color: var(--cor-azul-claro);
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px var(--cor-azul-escuro);
+    text-align: center;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-y: auto;
+    margin-bottom: 20px;
+    border: 1px solid var(--cor-azul-escuro);
+    border-radius: 8px;
+    padding-right: 5px;
+}
+
+.tabela-historico { width: 100%; border-collapse: collapse; font-size: 1.2rem; }
+
+.tabela-historico th {
+    background-color: var(--cor-azul-destaque);
+    color: var(--cor-branco);
+    padding: 15px;
+    position: sticky; top: 0;
+    font-family: var(--fonte-secundaria);
+}
+
+.tabela-historico td {
+    padding: 12px;
+    text-align: center;
+    border-bottom: 1px solid #2a2a40;
+}
+
+.tabela-historico tr:nth-child(even) { background-color: rgba(255, 255, 255, 0.05); }
+.tabela-historico tr:hover { background-color: rgba(91, 110, 225, 0.2); }
+
+.vitoria { color: var(--cor-energia); font-weight: bold; }
+.derrota { color: var(--cor-vida); font-weight: bold; }
+
+/* Scrollbar */
+.table-wrapper::-webkit-scrollbar { width: 10px; }
+.table-wrapper::-webkit-scrollbar-track { background: var(--cor-fundo); }
+.table-wrapper::-webkit-scrollbar-thumb { background: var(--cor-azul-destaque); border-radius: 5px; }
+
+/* Box de Regras (Instruções) */
+.regra-box {
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 15px;
+    border-left: 4px solid var(--cor-azul-destaque);
+}
+
+@import url(../reset.css);
+@import url(../global.css);
+@import url(./buttons.css);
+
+body {
+    display: flex;
+    height: 100vh;
+
+    background: var(--cor-fundo);
+    color: var(--cor-branco);
+}
+
+/* --- LATERAIS --- */
+.aside-right, .aside-left {
+    width: 20%;
+    height: 100vh;
+}
+.aside-right img, .aside-left img {
+    width: 100%; height: 100%; object-fit: cover;
+}
+
+/* --- CENTRAL --- */
+.area {
+    width: 60%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+h1 {
+    font-size: 2.5rem;
+    margin-top: 20px;
+    /* Gradiente Dourado/Laranja */
+    background: linear-gradient(180deg, #ffd60d 0%, #ff4507 49%, #ff7300 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent; 
+}
+
+/* --- BARRAS DE VIDA --- */
+.descricao-vida {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 20px;
+    font-size: 1.2rem;
+}
+
+.vida_mago, .vida_dragao {
+    width: 200px;
+    height: 25px;
+    border: 2px solid var(--cor-preto);
+    background: #222;
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.vida_interna, .vida_internaD {
+    height: 100%;
+    color: transparent;
+    transition: width 0.5s ease-in-out;
+}
+
+.vida_interna { /* Mago (Verde) */
+    background-color: var(--cor-energia);
+    box-shadow: inset 0 -5px 0 var(--cor-energia-sombra);
+}
+
+.vida_internaD { /* Dragão (Vermelho) */
+    background-color: var(--cor-vida);
+    box-shadow: inset 0 -5px 0 var(--cor-vida-sombra);
+}
+
+.resultado-game {
+    width: 90%;
+    display: flex;
+    justify-content: space-between;
+    margin-top: 10px;
+    font-size: 1.2rem;
+}
+
+/* --- TABULEIRO --- */
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(8, 1fr);
+    justify-content: center;
+    gap: 15px;
+    margin-top: 30px;
+    margin-left: auto;
+    margin-right: auto;
+    width: fit-content;
+}
+
+.carta {
+    width: 80px; height: 110px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.carta-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    transition: transform 0.6s;
+    transform-style: preserve-3d;
+}
+
+.carta-inner.virada { transform: rotateY(180deg); }
+
+.carta-frente, .carta-verso {
+    position: absolute;
+    width: 100%; height: 100%;
+    backface-visibility: hidden;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #222;
+}
+
+.carta-frente img, .carta-verso img {
+    width: 100%; height: 100%;
+    image-rendering: pixelated;
+}
+
+.carta-frente { transform: rotateY(180deg); }
+
+/* --- GAME OVER / AVISOS --- */
+.resul-game {
+    margin-top: 50px;
+    text-align: center;
+    font-size: 2rem;
+    font-weight: bold;
+    background: rgba(0,0,0,0.8);
+    padding: 30px;
+    border-radius: 15px;
+    border: 2px solid var(--cor-branco);
+}
+
+.novo-jogo {
+    padding: 10px 20px;
+    background: var(--cor-alerta);
+    box-shadow: 0 4px 0 #c64524;
+    margin-top: 20px;
+}
+.novo-jogo:hover { transform: translateY(2px); box-shadow: 0 2px 0 #c64524; }
+
+.aviso {
+    position: absolute;
+    bottom: 20px;
+    background: #A71508;
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-size: 1.5rem;
+    animation: tremer 0.2s infinite;
+}
+
+/* Animações e Efeitos */
+@keyframes tremer {
+    0% { transform: translate(1px, 1px) rotate(0deg); }
+    10% { transform: translate(-1px, -2px) rotate(-1deg); }
+    /* ... (resto da animação igual) ... */
+    100% { transform: translate(1px, -2px) rotate(-1deg); }
+}
+
+.tremendo { animation: tremer 0.5s; }
+.dano-visual { filter: sepia(100%) hue-rotate(-50deg) saturate(600%) contrast(0.8); 
+}
+
+@media (max-width: 768px) {
+    .tabuleiro {
+        grid-template-columns: repeat(3, 1fr); /* 3 colunas no celular */
+        gap: 10px;
+    }
+    .carta {
+        width: 60px; /* Cartas um pouco menores */
+        height: 90px;
+    }
+}
+
+/* Estilo Base para todos os botões */
+.btn_form, .btn-menu, .novo-jogo, .btn-voltar {
+    display: inline-block;
+    cursor: pointer;
+    text-align: center;
+    border-radius: 10px;
+    border: 2px solid var(--cor-preto);
+    font-family: var(--fonte-principal);
+    transition: all 0.2s ease-in-out;
+    text-decoration: none;
+    color: var(--cor-preto);
+}
+
+/* Botões Padrão (Azul Claro) - Usado no Login e Voltar */
+.btn_form, .btn-voltar {
+    width: 200px; /* Largura padrão */
+    padding: 12px 20px;
+    background-color: var(--cor-azul-claro);
+    box-shadow: inset 0 2px var(--cor-azul-branco),
+                inset 0 -2px var(--cor-azul-escuro),
+                inset 0 -4px var(--cor-azul-destaque),
+                0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn_form:hover, .btn-voltar:hover {
+    background-color: var(--cor-azul-destaque);
+    color: var(--cor-branco);
+    transform: translateY(-2px);
+}
+
+.btn_form:active {
+    transform: translateY(2px);
+}
+
+/* Container de botões (para alinhar lado a lado) */
+.buttons_rows {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+/* Botão de Som Flutuante */
+.btn-som-fixo {
+    position: fixed; /* Fixa na tela mesmo rolando */
+    bottom: 20px;
+    right: 20px;
+    z-index: 1000; /* Fica acima de tudo */
+    
+    padding: 10px 15px;
+    background-color: var(--cor-fundo-card);
+    color: var(--cor-branco);
+    border: 2px solid var(--cor-azul-branco);
+    border-radius: 50px; /* Redondinho */
+    font-family: var(--fonte-principal);
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+    transition: all 0.3s;
+}
+
+.btn-som-fixo:hover {
+    transform: scale(1.1);
+    border-color: var(--cor-azul-claro);
+}
+
+.btn-som-fixo.som-ligado {
+    background-color: var(--cor-energia); /* Fica verde quando ligado */
+    color: white;
+    border-color: white;
+}
+
+/* --- BOTÃO DE SAIR --- */
+.area-sair {
+    text-align: center;
+    margin-top: 30px;
+    margin-bottom: 20px;
+}
+
+.btn-sair {
+    /* Sobrescreve a cor azul padrão do .btn_form */
+    background-color: var(--cor-vida);
+    color: var(--cor-branco);
+    border-color: var(--cor-preto);
+    box-shadow: inset 0 2px rgba(255,255,255,0.3),
+                inset 0 -2px rgba(0,0,0,0.3),
+                inset 0 -4px var(--cor-vida-sombra),
+                0 4px 6px rgba(0,0,0,0.2);
+}
+
+.btn-sair:hover {
+    background-color: #ff4d4d; /* Um vermelho um pouco mais claro no hover */
+    color: white;
+    transform: translateY(-2px);
+}
+
+.btn-sair:active {
+    transform: translateY(2px);
+}
